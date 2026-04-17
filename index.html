@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Homepage Section -->
+    <section id="homepage" class="active">
+        <div class="container">
+            <h1>Mystic Calculator</h1>
+            <p class="subtitle">Set your magic number and watch the calculator amaze everyone!</p>
+            
+            <div class="input-group">
+                <label for="magicNumber">Enter Your Magic Number:</label>
+                <input type="number" id="magicNumber" placeholder="Enter any number" step="any">
+            </div>
+            
+            <button id="setMagicBtn" class="primary-btn">Set Magic Number</button>
+            <button id="goToCalculator" class="secondary-btn" disabled>Open Calculator</button>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator">
+        <div class="calculator-container">
+            <div class="calculator-header">
+                <h2>Mystic Calculator</h2>
+                <button id="backToHome" class="back-btn">← Back</button>
+            </div>
+            
+            <div class="display">
+                <input type="text" id="display" readonly value="0">
+            </div>
+            
+            <div class="buttons">
+                <button class="btn clear" onclick="clearDisplay()">C</button>
+                <button class="btn operator" onclick="appendToDisplay('/')">/</button>
+                <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+                <button class="btn operator" onclick="deleteLast()">←</button>
+                
+                <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                <button class="btn operator" onclick="appendToDisplay('-')">-</button>
+                
+                <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+                
+                <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                <button class="btn number" onclick="appendToDisplay('3')">3</button>
+                <button class="btn equals" onclick="calculate()" rowspan="2">=</button>
+                
+                <button class="btn number zero" onclick="appendToDisplay('0')">0</button>
+                <button class="btn number" onclick="appendToDisplay('.')">.</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
